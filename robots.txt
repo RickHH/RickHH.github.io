@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome the crawlers that power search, AI answers and research indexes.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://rickhh.github.io/sitemap.xml
