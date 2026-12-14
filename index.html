@@ -208,9 +208,10 @@ h1.name em {
 .bio a { color: var(--accent); font-weight: 500; text-decoration: none; }
 .bio a:hover { text-decoration: underline; }
 
-.hero-media { display: flex; flex-direction: column; align-items: center; gap: 20px; animation: rise 0.85s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-media { display: flex; flex-direction: column; align-items: center; gap: 18px; animation: rise 0.85s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; min-width: 0; }
 .hero-photo {
-  width: 208px; height: 208px; border-radius: 50%;
+  width: clamp(150px, 22vw, 208px); height: auto; aspect-ratio: 1 / 1;
+  border-radius: 50%; flex: 0 0 auto;
   background:
     radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
     linear-gradient(135deg, #2997ff, #6a5cff);
@@ -227,14 +228,15 @@ h1.name em {
 }
 .hero-photo .ph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.social-list { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.social-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .social-item {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 8px 16px; border-radius: 100px;
+  padding: 8px 16px; border-radius: 100px; align-self: center; height: auto;
   background: var(--card); border: 1px solid var(--card-border);
   font-size: 13px; font-weight: 600; text-decoration: none; color: var(--text);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
+.social-list > li { display: flex; align-items: center; }
 .social-item svg { width: 15px; height: 15px; fill: currentColor; opacity: 0.75; }
 .social-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); color: var(--accent); }
 
@@ -476,14 +478,29 @@ position: fixed; inset: 0; z-index: 200;
 
 /* ============ Responsive ============ */
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 36px; padding: 52px 0 44px; }
-  .hero-media { order: -1; align-items: flex-start; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 44px 0 40px; }
+  .hero-media {
+    order: -1; align-items: center;
+    flex-direction: row; flex-wrap: wrap; justify-content: flex-start;
+    gap: 14px 16px;
+  }
+  .hero-photo { width: 96px; height: 96px; }
+  .social-list { justify-content: flex-start; }
+  .hero-media .social-list { flex: 0 1 auto; }
   .cards { grid-template-columns: 1fr; }
   .tldr-btn { margin-left: 0; }
 }
 @media (max-width: 520px) {
   .header-nav a { padding: 6px 8px; font-size: 12.5px; }
-  .hero-photo { width: 168px; height: 168px; }
+  .header-inner { gap: 10px; }
+  .header-name { font-size: 12.5px; letter-spacing: 0.1em; }
+  .hero { gap: 22px; padding: 36px 0 32px; }
+  .hero-media { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-photo { width: 88px; height: 88px; }
+  .social-list { justify-content: flex-start; }
+  .social-item { padding: 7px 13px; font-size: 12.5px; }
+  .role { font-size: 14px; }
+  .bio { font-size: 15.5px; }
 }
 
 /* ============ Reduced motion ============ */
