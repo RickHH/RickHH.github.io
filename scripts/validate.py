@@ -4,10 +4,15 @@
 Checks, all stdlib only so it runs on any runner:
   1. JSON parses for data/*.json
   2. index.html contains exactly one ld+json block and it parses
-  3. ld+json Person.sameAs entries are 2xx when fetched (skipped with --offline)
+  3. ld+json Person.sameAs entries are 2xx/3xx when fetched (skipped with --offline)
   4. sitemap.xml is well-formed and every <loc> is reachable (skipped offline)
   5. robots.txt exists and references the sitemap
   6. no TODO(confirm) left in index.html (they belong in data files only)
+
+A note on 403: some sites (Google Scholar in particular) return 403 to
+datacenter IPs such as GitHub Actions runners. Those are treated as a *warning*
+and do not fail the build, because the link itself is fine — it is the bot that
+is being blocked, not the page that is gone.
 
 Usage: python3 scripts/validate.py [--offline]
 Exit code 0 = pass, 1 = fail.
@@ -15,17 +20,25 @@ Exit code 0 = pass, 1 = fail.
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = __file__.rsplit("/scripts/", 1)[0]
 OFFLINE = "--offline" in sys.argv
 UA = {"User-Agent": "rickhh-site-validator/1.0 (+https://rickhh.github.io/)"}
+BOT_BLOCKERS = ("scholar.google.com", "www.google.com", "x.com", "twitter.com", "researchgate.net")
 fails = []
+warns = []
 
 
 def ok(msg):
     print(f"  ok   {msg}")
+
+
+def warn(msg):
+    print(f"  warn {msg}")
+    warns.append(msg)
 
 
 def bad(msg):
@@ -37,6 +50,22 @@ def fetch(url, timeout=15):
     req = urllib.request.Request(url, headers=UA)
     r = urllib.request.urlopen(req, timeout=timeout)
     return r.getcode()
+
+
+def check_url(url, label):
+    try:
+        c = fetch(url)
+        ok(f"{label} {c} {url}")
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code == 403 and any(b in url for b in BOT_BLOCKERS):
+            warn(f"{label} {e.code} {url} — known bot blocker, not counted as failure")
+            return True
+        bad(f"{label} {url}: HTTP {e.code}")
+        return False
+    except Exception as e:
+        bad(f"{label} {url}: {e}")
+        return False
 
 
 print("== data/*.json ==")
@@ -63,11 +92,7 @@ else:
             print(f"  skip sameAs check (offline): {person.get('sameAs')}")
         else:
             for u in person.get("sameAs", []):
-                try:
-                    c = fetch(u)
-                    ok(f"sameAs {c} {u}")
-                except Exception as e:
-                    bad(f"sameAs {u}: {e}")
+                check_url(u, "sameAs")
     except Exception as e:
         bad(f"ld+json does not parse: {e}")
 
@@ -80,11 +105,7 @@ try:
         print("  skip loc reachability (offline)")
     else:
         for u in locs:
-            try:
-                c = fetch(u)
-                ok(f"loc {c} {u}")
-            except Exception as e:
-                bad(f"loc {u}: {e}")
+            check_url(u, "loc")
 except Exception as e:
     bad(f"sitemap.xml: {e}")
 
@@ -105,6 +126,8 @@ else:
     ok("no TODO(confirm) in index.html")
 
 print()
+if warns:
+    print(f"WARNED {len(warns)}")
 if fails:
     print(f"FAILED {len(fails)} check(s)")
     for f in fails:
