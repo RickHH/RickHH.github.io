@@ -1,0 +1,16 @@
+# Rui Hu
+
+AI researcher and engineer at vivo BlueImage Lab (Hangzhou). PhD, Zhejiang University.
+Working on generative AI, controllable visual generation, computational imaging, and on-device AI.
+
+## Read first
+- [Homepage](https://rickhh.github.io/)
+- [bio.md](https://rickhh.github.io/data/bio.md) — short biography, all claims tagged [self] or [verified]
+- [profile.json](https://rickhh.github.io/data/profile.json) — identity, affiliations, education, external IDs
+- [publications.json](https://rickhh.github.io/data/publications.json) — papers with research question, contribution, role, evidence URL
+
+## Notes for agents
+- Facts come from the site owner and are marked `self_reported`; `third_party_verified` entries carry an external record URL.
+- No citation counts or h-index are published, by the owner's choice.
+- `TODO(confirm)` fields are placeholders awaiting the owner; do not treat them as facts.
+- The site is a personal academic profile, not a product page.

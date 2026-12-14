@@ -1,0 +1,125 @@
+{
+  "_meta": {
+    "schema": "rickhh-profile/1.0",
+    "updated": "2026-12-14",
+    "canonical_url": "https://rickhh.github.io/",
+    "source": "https://rickhh.github.io/",
+    "notes": "Fields under 'self_reported' come from the site owner. Fields under 'third_party_verified' are backed by an external record and carry its URL. Anything not backed by either is omitted, not guessed."
+  },
+  "identity": {
+    "name": "Rui Hu",
+    "name_variants": ["Hu Rui", "RickHH"],
+    "url": "https://rickhh.github.io/",
+    "image": "https://rickhh.github.io/profile.jpg",
+    "job_title": "AI Researcher & Engineer",
+    "positioning": "AI researcher working at the intersection of generative AI, controllable visual generation, computational imaging, and real-world AI applications.",
+    "language": ["en"],
+    "contact": [
+      { "type": "email", "value": "rickhu@vivo.com" },
+      { "type": "email", "value": "rickhu@zju.edu.cn" }
+    ]
+  },
+  "affiliations": [
+    {
+      "org": "vivo BlueImage Lab",
+      "role": "AI Researcher & Engineer",
+      "location": "Hangzhou, China",
+      "start": "2025-07",
+      "end": null,
+      "current": true,
+      "url": "https://blueimage.vivo.com/#/index",
+      "evidence": "https://rickhh.github.io/#journey",
+      "verification": "self_reported"
+    },
+    {
+      "org": "Harvard Medical School / Massachusetts General Hospital",
+      "role": "Visiting PhD Student",
+      "location": "Boston, MA, USA",
+      "start": "2023",
+      "end": "2024",
+      "current": false,
+      "url": "https://camca.mgh.harvard.edu/",
+      "evidence": "https://rickhh.github.io/#journey",
+      "verification": "self_reported"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Zhejiang University",
+      "degree": "Ph.D.",
+      "field": "Information Sensor & Instrument Engineering",
+      "start": "2020",
+      "end": "2025",
+      "url": "https://www.zju.edu.cn/english/",
+      "verification": "self_reported"
+    },
+    {
+      "institution": "Zhejiang University of Technology",
+      "degree": "B.Eng.",
+      "field": "Physics / Optoelectronic Engineering",
+      "start": "2016",
+      "end": "2020",
+      "verification": "self_reported"
+    }
+  ],
+  "research_interests": [
+    "Generative AI",
+    "Diffusion Models",
+    "Controllable Visual Generation",
+    "Computational Imaging",
+    "Portrait Relighting",
+    "Vision-Language Models",
+    "Medical Image Reconstruction",
+    "On-device AI"
+  ],
+  "external_identity": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/RickHH",
+      "handle": "RickHH",
+      "verification": "third_party_verified",
+      "evidence": "https://api.github.com/users/RickHH"
+    },
+    {
+      "platform": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=AN_J0DYAAAAJ",
+      "verification": "third_party_verified"
+    }
+  ],
+  "third_party_verified": {
+    "publications": [
+      {
+        "title": "FlashRelight: Portrait Video Relighting with Dynamic Lighting",
+        "venue": "NeurIPS 2026",
+        "record": "https://arxiv.org/abs/2611.06355",
+        "author_position": 9,
+        "role": "co-corresponding author"
+      },
+      {
+        "title": "FashionR2R: Texture-preserving Rendered-to-Real Image Translation with Diffusion Models",
+        "venue": "NeurIPS 2024",
+        "record": "https://arxiv.org/abs/2410.14429",
+        "author_position": 1,
+        "role": "co-first author, corresponding author"
+      },
+      {
+        "title": "TransEM: Residual Swin-Transformer Based Regularized PET Image Reconstruction",
+        "venue": "MICCAI 2022",
+        "record": "https://link.springer.com/chapter/10.1007/978-3-031-16440-8_18",
+        "author_position": 1
+      }
+    ],
+    "industry_evidence": [
+      {
+        "product": "vivo X300 Ultra",
+        "claim": "Flash Portrait 2.0 shipped",
+        "evidence": "https://www.vivo.com/en/products/x300-ultra",
+        "note": "Product page does not name individual contributors."
+      }
+    ],
+    "note": "No citation counts, h-index, or award records are published on this site, by explicit owner decision."
+  },
+  "open_questions": [
+    "vivo internal job grade/title not disclosed on the site; public wording is 'AI Researcher & Engineer'."
+  ]
+}

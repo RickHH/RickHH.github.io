@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "schema": "rickhh-publications/1.0",
+    "updated": "2026-12-14",
+    "count": 7,
+    "source_of_truth": "https://rickhh.github.io/#publications",
+    "author_order_note": "Author order and marks reproduce the official publisher record. 'my_role' is stated only where the record itself supports it (position, or a corresponding-author mark). Where the role is not explicit it is marked TODO(confirm)."
+  },
+  "publications": [
+    {
+      "id": "flashrelight-2026",
+      "title": "FlashRelight: Portrait Video Relighting with Dynamic Lighting",
+      "venue": "NeurIPS",
+      "year": 2026,
+      "category": "AIGC",
+      "authors": [
+        "Jiahui Sheng*",
+        "Le Li†",
+        "Limin Lin",
+        "Jiahao Li",
+        "Wansen Feng",
+        "Hong Gu",
+        "Shuhan Chen",
+        "Xiaorun Li‡",
+        "Rui Hu‡"
+      ],
+      "author_marks": {
+        "*": "internship at vivo",
+        "†": "project lead",
+        "‡": "co-corresponding authors"
+      },
+      "my_author_position": 9,
+      "my_role": "co-corresponding author",
+      "research_question": "How to relight a portrait video under user-controllable lighting, when the lighting is specified as an environment-map sequence, as text, or by a reference video?",
+      "contribution": "A two-stage framework that first delightens the portrait video and then synthesizes dynamic lighting from three control modalities, trained with a hybrid static-OLAT plus generative objective.",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.06355",
+        "code": "https://github.com/vivoCameraResearch/FlashRelight"
+      },
+      "evidence": {
+        "record": "https://arxiv.org/abs/2611.06355",
+        "code_repo": "https://github.com/vivoCameraResearch/FlashRelight",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "fashionr2r-2024",
+      "title": "FashionR2R: Texture-preserving Rendered-to-Real Image Translation with Diffusion Models",
+      "venue": "NeurIPS",
+      "year": 2024,
+      "category": "AIGC",
+      "authors": [
+        "Rui Hu†",
+        "Qian He†",
+        "Gaofeng He",
+        "Jiedong Zhuang",
+        "Huang Chen",
+        "Huafeng Liu*",
+        "Huamin Wang"
+      ],
+      "author_marks": {
+        "†": "equal contribution",
+        "*": "corresponding author"
+      },
+      "my_author_position": 1,
+      "my_role": "co-first author",
+      "research_question": "Can a diffusion model translate rendered garment images to real photographs while preserving garment texture, closing the domain gap that breaks virtual try-on?",
+      "contribution": "A texture-preserving rendered-to-real translation framework for virtual try-on.",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2410.14429",
+        "project": "https://rickhh.github.io/FashionR2R/",
+        "code": "https://github.com/Style3D/FashionR2R"
+      },
+      "evidence": {
+        "record": "https://arxiv.org/abs/2410.14429",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "q-cache-2026",
+      "title": "Q-Cache: Visual Attention Is Valuable in Less than Half of Decode Layers for Multimodal Large Language Model",
+      "venue": "AAAI",
+      "year": 2026,
+      "category": "VLM",
+      "authors": ["Jiedong Zhuang", "Lu Lu", "Ming Dai", "Rui Hu", "Jian Chen", "Qiang Liu", "Haoji Hu"],
+      "my_author_position": 4,
+      "my_role": "TODO(confirm)",
+      "research_question": "In which decode layers of a multimodal LLM does visual attention actually matter, and can the visual KV cache be pruned accordingly without quality loss?",
+      "contribution": "Shows visual attention matters in fewer than half of MLLM decode layers and caches visual KV selectively to accelerate multimodal inference.",
+      "links": {
+        "paper": "https://ojs.aaai.org/index.php/AAAI/article/view/38414",
+        "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/38414/42376"
+      },
+      "evidence": {
+        "record": "https://ojs.aaai.org/index.php/AAAI/article/view/38414",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "st3-2025",
+      "title": "ST3: Accelerating Multimodal Large Language Model by Spatial-Temporal Visual Token Trimming",
+      "venue": "AAAI",
+      "year": 2025,
+      "category": "VLM",
+      "authors": ["Jiedong Zhuang", "Lu Lu", "Ming Dai", "Rui Hu", "Jian Chen", "Qiang Liu", "Haoji Hu"],
+      "my_author_position": 4,
+      "my_role": "TODO(confirm)",
+      "research_question": "Can redundant visual tokens be trimmed across spatial and temporal dimensions to speed up multimodal LLMs without hurting answer quality?",
+      "contribution": "A spatial-temporal visual token trimming method for accelerating multimodal large language models.",
+      "links": {
+        "paper": "https://ojs.aaai.org/index.php/AAAI/article/view/33201",
+        "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/33201/35356"
+      },
+      "evidence": {
+        "record": "https://ojs.aaai.org/index.php/AAAI/article/view/33201",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "falip-2024",
+      "title": "FALIP: Visual Prompt as Foveal Attention Boosts CLIP Zero-Shot Performance",
+      "venue": "ECCV",
+      "year": 2024,
+      "category": "AIGC",
+      "authors": ["Jiedong Zhuang", "Jiaqi Hu", "Lianrui Mu", "Rui Hu", "Xiaoyu Liang", "Jiangnan Ye", "Haoji Hu"],
+      "my_author_position": 4,
+      "my_role": "TODO(confirm)",
+      "research_question": "Can a small visual prompt act as a foveal attention mask, mimicking human central vision, to boost CLIP zero-shot classification without fine-tuning?",
+      "contribution": "Turns a small visual prompt into a foveal attention mask for CLIP.",
+      "links": {
+        "paper": "https://link.springer.com/chapter/10.1007/978-3-031-72684-2_14"
+      },
+      "evidence": {
+        "record": "https://link.springer.com/chapter/10.1007/978-3-031-72684-2_14",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "lmpdnet-2025",
+      "title": "Deep Unrolled Primal-Dual Network for TOF-PET List-Mode Image Reconstruction",
+      "venue": "Physics in Medicine & Biology",
+      "year": 2025,
+      "category": "Medical",
+      "authors": ["Rui Hu", "Chenxu Li", "Kun Tian", "Jianan Cui", "Yunmei Chen", "Huafeng Liu*"],
+      "author_marks": { "*": "corresponding author" },
+      "my_author_position": 1,
+      "my_role": "first author",
+      "research_question": "Can a learned primal-dual network reconstruct TOF-PET images directly from list-mode events, instead of the conventional histogram-then-reconstruct pipeline?",
+      "contribution": "Unrolls the primal-dual optimization into a trainable network that reconstructs TOF-PET images directly from list-mode events, improving resolution and quantitativeness over histogram-based pipelines.",
+      "links": {
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40780257/",
+        "code": "https://github.com/RickHH/LMPDnet"
+      },
+      "evidence": {
+        "record": "https://pubmed.ncbi.nlm.nih.gov/40780257/",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "pd-2024",
+      "title": "Volumetric Conditional Score-Based Residual Diffusion Model for PET/MR Denoising",
+      "venue": "MICCAI",
+      "year": 2024,
+      "category": "Medical",
+      "authors": ["Siyeop Yoon†", "Matthew Tivnan†", "Rui Hu", "Yuang Wang", "Young-don Son", "Dufan Wu", "Xiang Li", "Kyungsang Kim", "Quanzheng Li*"],
+      "author_marks": { "†": "equal contribution", "*": "corresponding author" },
+      "my_author_position": 3,
+      "my_role": "TODO(confirm)",
+      "research_question": "Can a volumetric conditional score-based diffusion model denoise low-dose PET by conditioning on MR anatomy and combining diffusion priors with residual learning for 3D consistency?",
+      "contribution": "A volumetric score-based diffusion model for PET/MR denoising.",
+      "links": {
+        "paper": "https://link.springer.com/chapter/10.1007/978-3-031-72104-5_72"
+      },
+      "evidence": {
+        "record": "https://link.springer.com/chapter/10.1007/978-3-031-72104-5_72",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "dulda-2023",
+      "title": "DULDA: Dual-Domain Unsupervised Learned Descent Algorithm for PET Image Reconstruction",
+      "venue": "MICCAI",
+      "year": 2023,
+      "category": "Medical",
+      "authors": ["Rui Hu", "Yunmei Chen", "Kyungsang Kim", "Marcio A. B. C. Rockenbach", "Quanzheng Li*", "Huafeng Liu*"],
+      "author_marks": { "*": "corresponding authors" },
+      "my_author_position": 1,
+      "my_role": "first author",
+      "research_question": "Can a learned descent algorithm operate in both image and sinogram domains, trained without ground-truth images, directly from measured PET data?",
+      "contribution": "A dual-domain unsupervised learned descent algorithm trained directly from measured PET data.",
+      "links": {
+        "paper": "https://link.springer.com/chapter/10.1007/978-3-031-43999-5_15"
+      },
+      "evidence": {
+        "record": "https://link.springer.com/chapter/10.1007/978-3-031-43999-5_15",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "transem-2022",
+      "title": "TransEM: Residual Swin-Transformer Based Regularized PET Image Reconstruction",
+      "venue": "MICCAI",
+      "year": 2022,
+      "category": "Medical",
+      "authors": ["Rui Hu", "Huafeng Liu*"],
+      "author_marks": { "*": "corresponding author" },
+      "my_author_position": 1,
+      "my_role": "first author",
+      "research_question": "Can a residual Swin-Transformer prior be embedded into an EM-style reconstruction loop to regularize PET reconstruction?",
+      "contribution": "Embeds a residual Swin-Transformer prior into an EM-style loop for regularized PET reconstruction with sharper details.",
+      "links": {
+        "paper": "https://link.springer.com/chapter/10.1007/978-3-031-16440-8_18",
+        "code": "https://github.com/RickHH/TransEM"
+      },
+      "evidence": {
+        "record": "https://link.springer.com/chapter/10.1007/978-3-031-16440-8_18",
+        "verification": "third_party_verified"
+      },
+      "updated": "2026-12-14"
+    }
+  ]
+}

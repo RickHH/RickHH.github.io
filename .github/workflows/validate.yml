@@ -1,0 +1,21 @@
+name: validate-site
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday 03:00 UTC — catches link rot
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate structured data, sitemap, robots
+        run: python3 scripts/validate.py --offline
+      - name: Check external links (live)
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/validate.py
